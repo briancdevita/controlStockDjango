@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}
+   Confirmar eliminacion - {{product.name}}
+{% endblock %}
+
+
+
+
+{% block content %}
+
+<div class="card shadow-sm rounded-lg p-4 mx-auto" style="max-width: 500px;">
+    <div class="card-body text-center">
+        <h1 class="card-title text-danger mb-4">
+            <i class="bi bi-exclamation-trangle-fill me-2">Confirmar eliminacion</i>
+        </h1>
+        <p class="lead mb-4">
+            ¿Estas seguro que deseas eliminar el producto **"{{product.name}}**"
+        </p>
+        <p class="text-muted small">
+            Esta accion es irreversible
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="d-grid gap-2 mt-4">
+                <button class="btn btn-danger btn-lg rounded-pill shadow-sm">
+                    Si, eliminar
+                </button>
+                <a href="{% url 'product_list' %}" class="btn btn-outline-secondary btn-lg rounded-pill">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+{% endblock %}

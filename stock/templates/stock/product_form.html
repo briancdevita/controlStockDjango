@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    {% if form.instance.pk %} Editar Producto {% else %}Añiadir Producto{% endif %}
+{% endblock %}
+
+
+{%  block content %}
+
+    <div class="card shadow-sm rounded-lg p-4">
+            <div class="card-body">
+                <h1 class="card-title text-center mb-4">
+                    {% if form.instance.pk %} Editar Producto {% else %}Añiadir Producto{% endif %}
+                </h1>
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {% for field in form  %}
+                    
+                        {{field.label_tag}}
+                        {{field}}
+
+                        {% if field.help_text %}
+                            <div>{{field.help_text}}</div>
+                        {% endif %}
+                        {%for error in field.errors %}
+                            <div class="invalid-feedback">{{error}}</div>
+                        {% endfor %}
+                        {% endfor %}
+
+                        {%  if form.non_field_errors %}
+                            <div class="alert alert-danger rounded" role="alert">
+                                {% for error in form.non_field_erros %}
+                                {{error}}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm ">
+                                {% if form.instance.pk %} Editar Producto {% else %} Añiadir Producto{% endif %}
+                            </button>
+                            <a href="{% url 'product_list'%}" class="btn btn-outline-secondary btn-lg rounded-pill ">
+                               Cancelar 
+                            </a>
+                        </div>
+                    </div>
+                    
+                </form>
+            </div>
+    </div>
+
+
+{% endblock %}
+

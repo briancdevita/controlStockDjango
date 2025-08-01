@@ -1,0 +1,62 @@
+<!-- stock/templates/stock/product_list.html -->
+{% extends 'base.html' %} {# Indica que esta plantilla extiende la plantilla base.html #}
+
+{% block title %}Lista de Productos - Control de Stock{% endblock %} {# Sobrescribe el bloque title #}
+
+{% block content %} {# Abre el bloque content definido en base.html #}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Lista de Productos</h1>
+        {% if user.is_authenticated %}
+        <a href="{% url 'product_create'%}" class="btn btn-primary rounded-pill shadow-sm">
+            <i class="bi bi-plus-circle"></i> Añadir Producto {# Icono de Bootstrap Icons, lo añadiremos luego #}
+        </a>
+        {% endif %}
+    </div>
+
+    {% if products %} {# Si la variable 'products' (que viene de la vista) no está vacía #}
+        <div class="table-responsive rounded shadow-sm">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-dark">
+                    <tr> 
+                    
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Stock</th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %} {# Itera sobre cada producto en la lista 'products' #}
+                        <tr>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.category.name }}</td> {# Accedemos al nombre de la categoría a través de la relación ForeignKey #}
+                            <td>
+                                <span class="badge {% if product.stock < 10 %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                                    {{ product.stock }}
+                                </span>
+                            </td>
+                            <td>${{ product.price|floatformat:2 }}</td> {# Formatea el precio a 2 decimales #}
+                            <td>
+
+                                {% if user.is_authenticated %}
+
+                                <a href="{% url 'product_update' pk=product.pk %}" class="btn btn-sm btn-info text-white rounded-pill me-2" title="Editar">
+                                    <i class="bi bi-pencil-square"></i> Editar {# Icono de Bootstrap Icons #}
+                                </a>
+                                <a href="{% url 'product_delete' pk=product.pk %}" class="btn btn-sm btn-danger rounded-pill" title="Eliminar">
+                                    <i class="bi bi-trash"></i> Eliminar {# Icono de Bootstrap Icons #}
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %} {# Si no hay productos #}
+        <div class="alert alert-info text-center rounded shadow-sm" role="alert">
+            No hay productos registrados en el inventario.
+        </div>
+    {% endif %}
+{% endblock %} {# Cierra el bloque content #}

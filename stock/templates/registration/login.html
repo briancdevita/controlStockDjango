@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Iniciar Sesion
+{% endblock %}
+
+
+
+{% block content %}
+
+<div class="card shadow-sm rounded-lg p-4 mx-auto" style="max-width: 400px;">
+    <div class="card-body">
+            <h1 class="card-title text-center mb-4">Iniciar Sesion</h1>
+            {% if form.errors%}
+                <div class="alert alert-danger rounded" role="alert">
+                    Tu nombre de usuario y contrasena no coinciden. Por favor intentalo de nuevo
+                </div>  
+            {% endif %}
+
+
+            {% if next %}
+                {% if user.is_authenticated %}
+                    <div class="aler alert-warning rounded" role="alert">
+                        Tu cuenta no tiene acceso a esta pagina. Para continuar inicia sesion con una cuenta que tenga  acceso
+                    </div>
+                    {% else %}
+                    <div class="aler alert-info rounded" role="alert">
+                        Por favor, inicia sesion para ver esta pagina.
+                    </div>
+                {% endif %}
+            {% endif %}
+
+
+            <form method="post" >
+                {% csrf_token %}
+                <div class="mb-3">
+                  
+                    <input type="text" 
+                       name="{{ form.username.name }}" 
+                       id="{{ form.username.id_for_label }}" 
+                       class="form-control rounded-pill" 
+                       placeholder="Ingresa tu usuario"
+                       value="{{ form.username.value|default:'' }}">
+                    {% for error in form.username.errors %}
+                    <div class="invalid-feedback d-block">{{error}}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                      <input type="password" 
+                       name="{{ form.password.name }}" 
+                       id="{{ form.password.id_for_label }}" 
+                       class="form-control rounded-pill" 
+                       placeholder="Ingresa tu contraseña">
+                     {% for error in form.username.password %}
+                    <div class="invalid-feedback d-block">{{error}}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                     <button class="btn btn-primary btn-lg rounded-pill shadow-sm" type="submit">Iniciar Sesion</button>
+                </div>
+                <input type="hidden" name="next" value="{{ next }}">
+            </form>
+            <p class="text-center mt-3">
+               <a  href="{% url 'password_reset' %}"> ¿Olvido su contrasena?</a>
+            </p>
+    </div>
+</div>
+
+
+
+{% endblock %}
